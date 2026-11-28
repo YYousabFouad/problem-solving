@@ -62,16 +62,20 @@ console.log(items[1]);
 const maximumSaleItems = function (items, budget) {
   for (let i = 0; i < items.length; i++) {
     let purchasedItem = items[i];
-    purchased.push(purchasedItem);
-    totalItems += 1;
+    if (budget >= items[i][1]) {
+      budget -= items[i][1];
+      purchased.push(purchasedItem);
+      totalItems += 1;
+    } else {
+      console.error("You have to search for a cheaper item");
+    }
     for (let j = 0; j < items.length; j++) {
       if (
         i !== j &&
         items[j][0] % items[i][0] === 0 &&
-        purchased.some((el) => el != purchasedItem && budget <= 0)
+        !purchased.some((el) => el == purchasedItem)
       ) {
         free.push(items[j]);
-        budget -= items[i][1];
         totalItems += 1;
       }
     }
