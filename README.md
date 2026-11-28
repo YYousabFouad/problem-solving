@@ -2,6 +2,11 @@
 
 A personal workspace for solving real problems to strengthen analytical, algorithmic, and engineering thinking skills.
 
+## Focus & Journey
+
+- **Language:** JavaScript
+- **Goal:** Working toward becoming a **React Native** developer.
+
 ## Core Principles
 
 - **Zero AI Assistance:** Every problem in this repository is solved strictly without AI—no code generation, no AI autocomplete, and no AI-assisted debugging. Just a code editor, documentation when needed, and my own mind.
