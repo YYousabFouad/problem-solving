@@ -49,26 +49,33 @@
 // 1 <= pricei <= 109
 // 1 <= budget <= 109
 
-let total = 1;
+const items = [
+  [1, 6],
+  [2, 4],
+  [3, 5],
+];
+const budget = 19;
+let purchased = [];
+let free = [];
+let totalItems = 0;
+console.log(items[1]);
 const maximumSaleItems = function (items, budget) {
   for (let i = 0; i < items.length; i++) {
+    let purchasedItem = items[i];
+    purchased.push(purchasedItem);
+    totalItems += 1;
     for (let j = 0; j < items.length; j++) {
-      if (j % i === 0) {
-        total += 1;
+      if (
+        i !== j &&
+        items[j][0] % items[i][0] === 0 &&
+        purchased.some((el) => el != purchasedItem && budget <= 0)
+      ) {
+        free.push(items[j]);
+        budget -= items[i][1];
+        totalItems += 1;
       }
     }
   }
-  console.log(total);
+  console.log(totalItems);
 };
-
-maximumSaleItems(
-  [
-    [2, 8],
-    [1, 10],
-    [6, 6],
-    [4, 12],
-    [5, 20],
-    [5, 17],
-  ],
-  35,
-);
+maximumSaleItems(items, budget);
