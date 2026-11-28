@@ -48,3 +48,27 @@
 // 1 <= factori <= items.length
 // 1 <= pricei <= 109
 // 1 <= budget <= 109
+
+let total = 1;
+const maximumSaleItems = function (items, budget) {
+  for (let i = 0; i < items.length; i++) {
+    for (let j = 0; j < items.length; j++) {
+      if (j % i === 0) {
+        total += 1;
+      }
+    }
+  }
+  console.log(total);
+};
+
+maximumSaleItems(
+  [
+    [2, 8],
+    [1, 10],
+    [6, 6],
+    [4, 12],
+    [5, 20],
+    [5, 17],
+  ],
+  35,
+);
